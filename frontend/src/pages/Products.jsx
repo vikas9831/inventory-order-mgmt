@@ -6,6 +6,7 @@ import Alert from '../components/Alert';
 import Loading from '../components/Loading';
 import Modal from '../components/Modal';
 import PageHeader from '../components/PageHeader';
+import ResponsiveTable from '../components/ResponsiveTable';
 
 const emptyForm = { name: '', sku: '', description: '', price: '', stock_quantity: '' };
 
@@ -93,41 +94,43 @@ export default function Products() {
         }
       />
 
-      <div className="card">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>SKU</th>
-              <th>Name</th>
-              <th>Price</th>
-              <th>Stock</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {products?.length === 0 && (
+      <div className="card table-card">
+        <ResponsiveTable hint="Swipe horizontally to see all columns">
+          <table className="data-table">
+            <thead>
               <tr>
-                <td colSpan={5} className="empty-cell">No products yet.</td>
+                <th>SKU</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
               </tr>
-            )}
-            {products?.map((p) => (
-              <tr key={p.id}>
-                <td><code>{p.sku}</code></td>
-                <td>{p.name}</td>
-                <td>{formatCurrency(p.price)}</td>
-                <td>
-                  <span className={p.stock_quantity <= 10 ? 'badge badge-warning' : 'badge badge-ok'}>
-                    {p.stock_quantity}
-                  </span>
-                </td>
-                <td className="actions-cell">
-                  <button type="button" className="btn btn-sm btn-ghost" onClick={() => openEdit(p)}>Edit</button>
-                  <button type="button" className="btn btn-sm btn-danger" onClick={() => handleDelete(p.id)}>Delete</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {products?.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="empty-cell">No products yet.</td>
+                </tr>
+              )}
+              {products?.map((p) => (
+                <tr key={p.id}>
+                  <td data-label="SKU"><code>{p.sku}</code></td>
+                  <td data-label="Name">{p.name}</td>
+                  <td data-label="Price">{formatCurrency(p.price)}</td>
+                  <td data-label="Stock">
+                    <span className={p.stock_quantity <= 10 ? 'badge badge-warning' : 'badge badge-ok'}>
+                      {p.stock_quantity}
+                    </span>
+                  </td>
+                  <td data-label="Actions" className="actions-cell">
+                    <button type="button" className="btn btn-sm btn-ghost" onClick={() => openEdit(p)}>Edit</button>
+                    <button type="button" className="btn btn-sm btn-danger" onClick={() => handleDelete(p.id)}>Delete</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ResponsiveTable>
       </div>
 
       {modalOpen && (

@@ -4,6 +4,7 @@ import { api } from '../api/client';
 import { formatCurrency } from '../utils/format';
 import Loading from '../components/Loading';
 import PageHeader from '../components/PageHeader';
+import ResponsiveTable from '../components/ResponsiveTable';
 
 export default function Dashboard() {
   const [stats, setStats] = useState(null);
@@ -65,27 +66,29 @@ export default function Dashboard() {
       </div>
 
       {lowStock.length > 0 && (
-        <section className="card section-card">
+        <section className="card section-card table-card">
           <h2>Low Stock Alert</h2>
           <p className="text-muted">Products with 10 or fewer units in stock</p>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>SKU</th>
-                <th>Name</th>
-                <th>Stock</th>
-              </tr>
-            </thead>
-            <tbody>
-              {lowStock.map((p) => (
-                <tr key={p.id}>
-                  <td><code>{p.sku}</code></td>
-                  <td>{p.name}</td>
-                  <td><span className="badge badge-warning">{p.stock_quantity}</span></td>
+          <ResponsiveTable>
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Name</th>
+                  <th>Stock</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {lowStock.map((p) => (
+                  <tr key={p.id}>
+                    <td data-label="SKU"><code>{p.sku}</code></td>
+                    <td data-label="Name">{p.name}</td>
+                    <td data-label="Stock"><span className="badge badge-warning">{p.stock_quantity}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </ResponsiveTable>
         </section>
       )}
     </>

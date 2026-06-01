@@ -99,8 +99,9 @@ body {
 .main-content {
   flex: 1;
   padding: 2rem;
-  overflow-x: auto;
-  max-width: 1200px;
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 0;
 }
 
 .page-header {
@@ -129,6 +130,10 @@ body {
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow);
+}
+
+.card.table-card {
+  overflow: visible;
 }
 
 .section-card {
@@ -186,9 +191,26 @@ body {
   margin-top: 0.25rem;
 }
 
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.table-scroll-hint {
+  display: none;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
 .data-table {
   width: 100%;
   border-collapse: collapse;
+  min-width: 520px;
 }
 
 .data-table th,
@@ -219,6 +241,7 @@ body {
 .actions-cell {
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .detail-row td {
@@ -239,12 +262,17 @@ code {
   border-radius: 4px;
 }
 
+/* ── Badge: always auto-width, never stretched ── */
 .badge {
-  display: inline-block;
-  padding: 0.2rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .badge-ok {
@@ -303,8 +331,9 @@ code {
 }
 
 .btn-sm {
-  padding: 0.35rem 0.65rem;
+  padding: 0.35rem 0.75rem;
   font-size: 0.8rem;
+  border-radius: 6px;
 }
 
 .btn-icon {
@@ -314,6 +343,20 @@ code {
   font-size: 1.5rem;
   cursor: pointer;
   line-height: 1;
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
 }
 
 .modal-overlay {
@@ -479,6 +522,14 @@ code {
   to { transform: rotate(360deg); }
 }
 
+/* ── ≤1024px: show horizontal scroll hint ── */
+@media (max-width: 1024px) {
+  .table-scroll-hint {
+    display: block;
+  }
+}
+
+/* ── ≤768px: collapse sidebar, adjust layout ── */
 @media (max-width: 768px) {
   .app-shell {
     flex-direction: column;
@@ -488,15 +539,64 @@ code {
     width: 100%;
     border-right: none;
     border-bottom: 1px solid var(--border);
+    padding: 1rem;
+  }
+
+  .brand {
+    margin-bottom: 1rem;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
   }
 
   .nav {
-    flex-direction: row;
-    flex-wrap: wrap;
+    display: none;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .sidebar.sidebar-open .nav {
+    display: flex;
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
   }
 
   .main-content {
     padding: 1rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .page-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-value {
+    font-size: 1.35rem;
   }
 
   .line-item-row {
@@ -505,5 +605,187 @@ code {
 
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .modal {
+    max-height: 95vh;
+    margin: 0.5rem;
+  }
+
+  .modal-wide {
+    max-width: 100%;
+  }
+}
+
+/* ── ≤640px: stack table rows as label/value cards ── */
+@media (max-width: 640px) {
+  .table-scroll-hint {
+    display: none;
+  }
+
+  .table-responsive {
+    overflow-x: visible;
+  }
+
+  /* Remove the min-width so table fills the card */
+  .table-responsive .data-table {
+    min-width: 0;
+  }
+
+  /* Visually hide thead (screen-reader accessible) */
+  .table-responsive .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .table-responsive .data-table tbody {
+    display: block;
+  }
+
+  /* Each row → rounded card */
+  .table-responsive .data-table tbody tr {
+    display: block;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+
+  .table-responsive .data-table tbody tr:hover {
+    background: var(--surface-2);
+  }
+
+  .table-responsive .data-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Each cell → two-column label : value grid */
+  .table-responsive .data-table td {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 36%) 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table-responsive .data-table td:last-child {
+    border-bottom: none;
+  }
+
+  /* data-label pseudo-element */
+  .table-responsive .data-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    text-align: left;
+  }
+
+  .table-responsive .data-table td.empty-cell {
+    display: block;
+    text-align: center;
+  }
+
+  .table-responsive .data-table td.empty-cell::before {
+    content: none;
+  }
+
+  /* ── FIX: badge cell — keep badge inline, right-aligned ── */
+  .table-responsive .data-table td .badge {
+    margin-left: auto;
+  }
+
+  /* ── FIX: Details cell — ghost button compact, right-aligned ── */
+  .table-responsive .data-table td .btn.btn-sm.btn-ghost {
+    display: inline-flex;
+    width: auto;
+    margin-left: auto;
+    padding: 0.3rem 0.85rem;
+  }
+
+  /* Actions cell (Products / Customers edit+delete) */
+  .table-responsive .data-table td.actions-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .table-responsive .data-table td.actions-cell::before {
+    margin-bottom: 0.15rem;
+  }
+
+  .table-responsive .data-table td.actions-cell .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Expanded detail row */
+  .table-responsive .data-table tr.detail-row {
+    background: rgba(59, 130, 246, 0.05);
+    border-color: rgba(59, 130, 246, 0.2);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    margin-top: -0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .table-responsive .data-table tr.detail-row td {
+    display: block;
+    text-align: left;
+    padding: 0.5rem 1rem 0.75rem;
+  }
+
+  .table-responsive .data-table tr.detail-row td::before {
+    content: none;
+  }
+
+  /* Order items list inside expanded row */
+  .order-items-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .order-items-list li {
+    padding: 0.4rem 0;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .order-items-list li:last-child {
+    border-bottom: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-link {
+    flex: 1 1 calc(50% - 0.35rem);
+    text-align: center;
   }
 }

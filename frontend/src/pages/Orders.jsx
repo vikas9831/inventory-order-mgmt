@@ -6,6 +6,7 @@ import Alert from '../components/Alert';
 import Loading from '../components/Loading';
 import Modal from '../components/Modal';
 import PageHeader from '../components/PageHeader';
+import ResponsiveTable from '../components/ResponsiveTable';
 
 export default function Orders() {
   const { data: orders, loading, error, refetch } = useAsync(() => api.orders.list(), []);
@@ -88,59 +89,61 @@ export default function Orders() {
         }
       />
 
-      <div className="card">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Customer</th>
-              <th>Total</th>
-              <th>Status</th>
-              <th>Date</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {orders?.length === 0 && (
+      <div className="card table-card">
+        <ResponsiveTable hint="Swipe horizontally to see all columns">
+          <table className="data-table">
+            <thead>
               <tr>
-                <td colSpan={6} className="empty-cell">No orders yet.</td>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Details</th>
               </tr>
-            )}
-            {orders?.map((o) => (
-              <Fragment key={o.id}>
+            </thead>
+            <tbody>
+              {orders?.length === 0 && (
                 <tr>
-                  <td>#{o.id}</td>
-                  <td>{o.customer_name}</td>
-                  <td>{formatCurrency(o.total_amount)}</td>
-                  <td><span className="badge badge-ok">{o.status}</span></td>
-                  <td>{formatDate(o.created_at)}</td>
-                  <td>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-ghost"
-                      onClick={() => setExpandedId(expandedId === o.id ? null : o.id)}
-                    >
-                      {expandedId === o.id ? 'Hide' : 'Items'}
-                    </button>
-                  </td>
+                  <td colSpan={6} className="empty-cell">No orders yet.</td>
                 </tr>
-                {expandedId === o.id && (
-                  <tr className="detail-row">
-                    <td colSpan={6}>
-                      <ul className="order-items-list">
-                        {o.items.map((item) => (
-                          <li key={item.id}>
-                            {item.product_name} × {item.quantity} — {formatCurrency(item.line_total)}
-                          </li>
-                        ))}
-                      </ul>
+              )}
+              {orders?.map((o) => (
+                <Fragment key={o.id}>
+                  <tr>
+                    <td data-label="ID">#{o.id}</td>
+                    <td data-label="Customer">{o.customer_name}</td>
+                    <td data-label="Total">{formatCurrency(o.total_amount)}</td>
+                    <td data-label="Status"><span className="badge badge-ok">{o.status}</span></td>
+                    <td data-label="Date">{formatDate(o.created_at)}</td>
+                    <td data-label="Details">
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-ghost"
+                        onClick={() => setExpandedId(expandedId === o.id ? null : o.id)}
+                      >
+                        {expandedId === o.id ? 'Hide' : 'Items'}
+                      </button>
                     </td>
                   </tr>
-                )}
-              </Fragment>
-            ))}
-          </tbody>
-        </table>
+                  {expandedId === o.id && (
+                    <tr className="detail-row">
+                      <td colSpan={6} data-label="Line items">
+                        <ul className="order-items-list">
+                          {o.items.map((item) => (
+                            <li key={item.id}>
+                              {item.product_name} × {item.quantity} — {formatCurrency(item.line_total)}
+                            </li>
+                          ))}
+                        </ul>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              ))}
+            </tbody>
+          </table>
+        </ResponsiveTable>
       </div>
 
       {modalOpen && (

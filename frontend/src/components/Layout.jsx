@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 
 const navItems = [
@@ -8,15 +9,26 @@ const navItems = [
 ];
 
 export default function Layout({ children }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
         <div className="brand">
           <span className="brand-icon">◈</span>
           <div>
             <h1>InvOrder</h1>
             <p>Inventory & Orders</p>
           </div>
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            ☰
+          </button>
         </div>
         <nav className="nav">
           {navItems.map(({ to, label, end }) => (
@@ -24,6 +36,7 @@ export default function Layout({ children }) {
               key={to}
               to={to}
               end={end}
+              onClick={() => setMenuOpen(false)}
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
               {label}

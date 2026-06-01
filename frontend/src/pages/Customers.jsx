@@ -5,6 +5,7 @@ import Alert from '../components/Alert';
 import Loading from '../components/Loading';
 import Modal from '../components/Modal';
 import PageHeader from '../components/PageHeader';
+import ResponsiveTable from '../components/ResponsiveTable';
 
 const emptyForm = { name: '', email: '', phone: '', address: '' };
 
@@ -85,35 +86,37 @@ export default function Customers() {
         }
       />
 
-      <div className="card">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {customers?.length === 0 && (
+      <div className="card table-card">
+        <ResponsiveTable hint="Swipe horizontally to see all columns">
+          <table className="data-table">
+            <thead>
               <tr>
-                <td colSpan={4} className="empty-cell">No customers yet.</td>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
               </tr>
-            )}
-            {customers?.map((c) => (
-              <tr key={c.id}>
-                <td>{c.name}</td>
-                <td>{c.email}</td>
-                <td>{c.phone || '—'}</td>
-                <td className="actions-cell">
-                  <button type="button" className="btn btn-sm btn-ghost" onClick={() => openEdit(c)}>Edit</button>
-                  <button type="button" className="btn btn-sm btn-danger" onClick={() => handleDelete(c.id)}>Delete</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {customers?.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="empty-cell">No customers yet.</td>
+                </tr>
+              )}
+              {customers?.map((c) => (
+                <tr key={c.id}>
+                  <td data-label="Name">{c.name}</td>
+                  <td data-label="Email">{c.email}</td>
+                  <td data-label="Phone">{c.phone || '—'}</td>
+                  <td data-label="Actions" className="actions-cell">
+                    <button type="button" className="btn btn-sm btn-ghost" onClick={() => openEdit(c)}>Edit</button>
+                    <button type="button" className="btn btn-sm btn-danger" onClick={() => handleDelete(c.id)}>Delete</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ResponsiveTable>
       </div>
 
       {modalOpen && (
