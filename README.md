@@ -66,9 +66,7 @@ Production-ready full-stack application for managing **products**, **customers**
    ```
 
 4. Open the app:
-   - **Frontend:** http://localhost
-   - **API docs:** http://localhost:8000/docs
-   - **Health:** http://localhost:8000/api/v1/health
+   - **Frontend:** https://inventory-frontend-ten-theta.vercel.app
 
 ## Local Development
 
@@ -97,7 +95,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Visit http://localhost:5173
+Visit - https://inventory-frontend-ten-theta.vercel.app
 
 > **Note (Windows):** If the project folder path contains `&`, use `node ./node_modules/vite/bin/vite.js` for npm scripts (already configured in `package.json`).
 
